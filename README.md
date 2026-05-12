@@ -1,5 +1,10 @@
 # Agent Black Box
 
+[![CI](https://github.com/jckm14/agent-blackbox/actions/workflows/ci.yml/badge.svg)](https://github.com/jckm14/agent-blackbox/actions/workflows/ci.yml)
+[![GitHub release](https://img.shields.io/github/v/release/jckm14/agent-blackbox)](https://github.com/jckm14/agent-blackbox/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
+
 A tiny safety black box for AI agents and worker automation.
 
 Most automation logs what happened. Agent Black Box logs what **almost happened**: the moment an agent paused, reduced scope, requested approval, or refused to auto-fix something risky.
