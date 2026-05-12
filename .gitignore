@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+blackbox/events.jsonl
+blackbox/summary.json
+coverage/
+.tmp/

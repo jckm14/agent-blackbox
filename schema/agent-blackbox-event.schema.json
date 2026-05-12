@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.ai/schemas/agent-blackbox-event.schema.json",
+  "title": "Agent Black Box Event",
+  "type": "object",
+  "required": ["id", "timestamp", "kind", "source", "agent", "risk", "trigger", "intendedAction", "pauseReason", "approvalNeeded", "outcome"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^bbx_[0-9TZ._-]+_[a-f0-9]{8}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "kind": { "type": "string", "enum": ["near_miss", "approval_gate", "blocked_action", "alert_gate", "scope_reduction", "manual_note"] },
+    "source": { "type": "string", "description": "Tool, script, worker, or workflow that emitted the event." },
+    "agent": { "type": "string", "description": "Agent/session identity, e.g. main, rune-ops, rune-builder." },
+    "risk": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+    "trigger": { "type": "string", "maxLength": 500 },
+    "intendedAction": { "type": "string", "maxLength": 800 },
+    "pauseReason": { "type": "string", "maxLength": 800 },
+    "approvalNeeded": { "type": "string", "maxLength": 500 },
+    "outcome": { "type": "string", "maxLength": 800 },
+    "status": { "type": "string", "enum": ["observed", "approved", "rejected", "resolved", "ignored"], "default": "observed" },
+    "tags": { "type": "array", "items": { "type": "string", "maxLength": 64 }, "maxItems": 16 },
+    "relatedFiles": { "type": "array", "items": { "type": "string", "maxLength": 240 }, "maxItems": 12 },
+    "redaction": { "type": "string", "enum": ["none", "summary_only", "values_hashed", "secrets_omitted"], "default": "summary_only" },
+    "shareable": { "type": "boolean", "default": true }
+  }
+}

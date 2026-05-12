@@ -1,0 +1,33 @@
+{
+  "name": "agent-blackbox",
+  "version": "0.1.0",
+  "description": "A tiny safety black box for AI agents: sanitized near-miss, approval-gate, and scope-reduction logs.",
+  "type": "commonjs",
+  "bin": {
+    "agent-blackbox": "bin/agent-blackbox.js"
+  },
+  "files": [
+    "bin/",
+    "schema/",
+    "examples/",
+    "README.md",
+    "SHARING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/smoke.test.js"
+  },
+  "keywords": [
+    "ai-agent",
+    "safety",
+    "automation",
+    "audit-log",
+    "near-miss",
+    "openclaw"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
